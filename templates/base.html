@@ -21,7 +21,7 @@
         {% if user.puede_ver_datos %}<a href="{% url 'captura:panel' %}">Panel</a>{% endif %}
         {% if user.puede_ver_retiros_y_lotes %}
           <a href="{% url 'captura:retiros' %}">Retiros</a>
-          <a href="{% url 'captura:lotes' %}">Lotes</a>
+          <a href="{% url 'captura:lotes' %}">Larvas</a>
         {% elif user.puede_retirar %}
           <a href="{% url 'captura:retiro_nuevo' %}">Nuevo retiro</a>
         {% endif %}
@@ -40,11 +40,8 @@
           {% if user.puede_retirar %}<a href="{% url 'mundo:levantes' %}">Levantes</a>{% endif %}
           {% if user.rol == "cliente" %}<a href="{% url 'api:chacra' %}">Mi chacra</a>{% endif %}
         {% endif %}
-        {% if user.is_staff %}
-<!--          <a href="{% url 'admin:tienda_pedido_changelist' %}">Pedidos</a>-->
-          <a href="{% url 'tienda:pedidos_admin' %}">Pedidos</a>
-          <a href="{% url 'admin:index' %}">Administración</a>
-        {% endif %}
+        {% if user.puede_gestionar_pedidos %}<a href="{% url 'tienda:pedidos_admin' %}">Pedidos</a>{% endif %}
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit" class="enlace">Salir</button>

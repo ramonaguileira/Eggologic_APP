@@ -60,8 +60,6 @@ class LoginForm(AuthenticationForm):
                     # Puede haber más de un usuario con el mismo email (cuentas viejas): se prueba
                     # la contraseña con cada uno en lugar de fallar.
                     for usuario in Usuario.objects.filter(email__iexact=username).order_by("pk"):
-                        self.user_cache = authenticate(
-                            self.request, username=usuario.username, password=password
                         )
                         if self.user_cache is not None:
                             break

@@ -281,3 +281,6 @@ form input[type="radio"] { width: auto; margin-right: 0.4rem; }
 @media print {
   .pie { display: none; }
 }
+/* Bultos de un retiro */
+form.en-linea { display: inline; }
+.enlace-oscuro { background: none; border: 0; padding: 0; font: inherit; color: var(--error); text-decoration: underline; cursor: pointer; width: auto; }

@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 
 class Producto(models.Model):
@@ -46,9 +47,20 @@ class Pedido(models.Model):
     # Si viene de Eggo World, descontó huevos de mundo.Ajustes.huevos_disponibles al crearse
     # (ver mundo/servicio.py): hay que devolverlos si se cancela. Los de la tienda de siempre no.
     de_eggo_world = models.BooleanField(default=False)
+    # El día en que se entregó. El impacto del cliente se cuenta por esta fecha, no por la del pedido.
+    entregado_en = models.DateField("fecha de entrega", null=True, blank=True)
+    # Solo en las entregas que carga Eggologic desde "Registrar entrega".
+    cargado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+", editable=False
+    )
 
     class Meta:
         ordering = ["-creado_en"]
+
+    def save(self, *args, **kwargs):
+        if self.estado == self.Estado.ENTREGADO and not self.entregado_en:
+            self.entregado_en = timezone.localdate()
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Pedido N.º {self.pk}"
