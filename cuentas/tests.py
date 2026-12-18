@@ -103,11 +103,6 @@ class RegistroTests(TestCase):
         self.assertEqual(
             int(self.client.session["_auth_user_id"]), Usuario.objects.get(username="dos").pk
         )
-        # El usuario es el email. La dirección se pide recién en el primer pedido.
-        usuario = Usuario.objects.get(username="lucia@example.com")
-        self.assertEqual(usuario.rol, Usuario.Rol.CLIENTE)
-        self.assertEqual(usuario.cliente.direccion, "")
-        self.assertEqual(int(self.client.session["_auth_user_id"]), usuario.pk)
 
     def test_no_se_registra_dos_veces_el_mismo_email(self):
         crear_usuario(Usuario.Rol.CLIENTE, email="lucia@example.com")

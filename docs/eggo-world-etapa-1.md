@@ -257,3 +257,14 @@ SUPUESTOS: en la chacra se dibujan hasta 4 maples de 30; si hay más, el carteli
 - **Huevos por defecto** (Ramón, 15/11): en una base sin productos, la tienda de la chacra decía "no quedan huevos". La migración `mundo/0003` crea Quincena ($ 160) y Maple ($ 310) si no hay ningún producto activo; donde ya hay productos no toca nada.
 
 Tests: 173 en verde.
+
+## 9. Arreglo del merge con main (18/12/2026)
+
+Marcel pasó `main` a la rama del PR #13 (commit `2b0146e`) y el build de `eggologic-pruebas` falló. La resolución de conflictos dejó cuatro problemas; ninguno toca la app en uso:
+
+- `cuentas/forms.py`: se perdieron dos líneas dentro del `for` del login con email (de ahí el paréntesis suelto). Se repusieron.
+- `cuentas/tests.py`: el final de un test de registro quedó pegado dentro del test del email compartido. Se sacó.
+- **Migraciones con el mismo número** en `tienda` (dos `0002` y dos `0003`) y en `cuentas` (dos `0005` iguales). No se renombró ni borró ninguna, porque las de `main` ya están aplicadas en la app en uso y las de Eggo World en `eggologic-pruebas`. Se agregaron dos migraciones que unen las ramas (`cuentas/0006_unir_ramas`, `tienda/0004_unir_ramas`): cada base aplica solo lo que le falta. Probado sobre una base al día con `main` y otra al día con el PR.
+- `api/views.py`: `main` sacó `kg_larva` del cálculo de impacto; la API lo seguía pidiendo (la chacra no lo mostraba). Se sacó de la API.
+
+Tests: 195 en verde. `makemigrations --check` sin cambios pendientes.

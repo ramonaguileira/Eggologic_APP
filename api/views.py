@@ -212,7 +212,6 @@ def _impacto(usuario):
     return {
         "huevos_recibidos": compras["huevos"],
         "kg_detras_de_mis_huevos": float(compras["kg_rescatados"]) if compras["kg_rescatados"] is not None else None,
-        "kg_larva_detras_de_mis_huevos": float(compras["kg_larva"]) if compras["kg_larva"] is not None else None,
         "nivel": calculos.nivel_del_cliente(compras["huevos"]),
         "kg_residuos_entregados": float(sum(levante.kg or 0 for levante in levantes)),
         "huevos_extra_por_larvas": sum(gallina.bono() for gallina in gallinas) * reglas.HUEVOS_POR_RACION,
