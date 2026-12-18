@@ -57,8 +57,9 @@ class LoginForm(AuthenticationForm):
                 import re
                 email_pattern = re.compile(r"[^@]+@[^@]+\.[^@]+")
                 if email_pattern.match(username):
-                    # Puede haber usuarios viejos que comparten email: entra aquel cuya contraseña coincide.
-                    for usuario in Usuario.objects.filter(email__iexact=username):
+                    # Puede haber más de un usuario con el mismo email (cuentas viejas): se prueba
+                    # la contraseña con cada uno en lugar de fallar.
+                    for usuario in Usuario.objects.filter(email__iexact=username).order_by("pk"):
                         self.user_cache = authenticate(
                             self.request, username=usuario.username, password=password
                         )

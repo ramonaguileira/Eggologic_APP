@@ -34,6 +34,11 @@
         {% endif %}
         {% if user.es_admin %}
           <a href="{% url 'guardian:reportes' %}">Reportes</a>
+          <a href="{% url 'mundo:panel' %}">Eggo World</a>
+        {% endif %}
+        {% if eggo_world_activo %}
+          {% if user.puede_retirar %}<a href="{% url 'mundo:levantes' %}">Levantes</a>{% endif %}
+          {% if user.rol == "cliente" %}<a href="{% url 'api:chacra' %}">Mi chacra</a>{% endif %}
         {% endif %}
         {% if user.puede_gestionar_pedidos %}<a href="{% url 'tienda:pedidos_admin' %}">Pedidos</a>{% endif %}
         {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
@@ -51,5 +56,10 @@
     {% endfor %}
     {% block contenido %}{% endblock %}
   </main>
+
+  <footer class="pie">
+    <a href="{% url 'privacidad' %}">Privacidad</a>
+    <a href="{% url 'terminos' %}">Términos y condiciones</a>
+  </footer>
 </body>
 </html>
